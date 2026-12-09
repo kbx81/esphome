@@ -281,6 +281,7 @@ esphome/components/haier/* @paveldn
 esphome/components/haier_tundra/* @fauxpark
 esphome/components/haier_tundra/switch/* @fauxpark
 esphome/components/haier_water_heater/* @TheLexus
+esphome/components/halow/* @kbx81
 esphome/components/havells_solar/* @sourabhjaiswal
 esphome/components/hbridge/fan/* @WeekendWarrior
 esphome/components/hbridge/light/* @DotNetDann

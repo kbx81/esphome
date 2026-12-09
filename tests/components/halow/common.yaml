@@ -1,0 +1,23 @@
+esp32:
+  framework:
+    type: esp-idf
+    version: 5.5.6
+
+logger:
+
+# No wifi: a HaLow-only node must satisfy the api network dependency
+api:
+
+halow:
+  chip: MM8108
+  bcf_file: bcf_aw_hm677.bin
+  country: US
+  ssid: halow-test
+  password: password1234
+  clk_pin: 12
+  mosi_pin: 11
+  miso_pin: 13
+  cs_pin: 10
+  irq_pin: 9
+  reset_pin: 14
+  wake_pin: 8
