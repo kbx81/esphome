@@ -768,7 +768,7 @@ class EsphomeCore:
         priority = self.config.get("network", {}).get(CONF_PRIORITY, [])
         wifi_first = bool(priority) and priority[0]["interface"] == CONF_WIFI
         first = (CONF_WIFI, "modem") if wifi_first else ("modem", CONF_WIFI)
-        for network_type in (*first, CONF_ETHERNET, CONF_OPENTHREAD):
+        for network_type in (*first, CONF_ETHERNET, "halow", CONF_OPENTHREAD):
             if network_type in self.config:
                 return self.config[network_type][CONF_USE_ADDRESS]
 

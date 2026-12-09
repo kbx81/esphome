@@ -92,6 +92,8 @@ const char *get_use_address_to(std::span<char, USE_ADDRESS_BUFFER_SIZE> buf) {
   addr = ethernet::global_eth_component->get_use_address();
 #elif defined(USE_MODEM)
   addr = modem::global_modem_component->get_use_address();
+#elif defined(USE_HALOW)
+  addr = halow::global_halow_component->get_use_address();
 #elif defined(USE_WIFI)
   addr = wifi::global_wifi_component->get_use_address();
 #elif defined(USE_OPENTHREAD)
@@ -128,6 +130,11 @@ network::IPAddresses get_ip_addresses() {
 #ifdef USE_MODEM
   if (modem::global_modem_component != nullptr)
     return modem::global_modem_component->get_ip_addresses();
+#endif
+
+#ifdef USE_HALOW
+  if (halow::global_halow_component != nullptr)
+    return halow::global_halow_component->get_ip_addresses();
 #endif
 
 #ifdef USE_WIFI

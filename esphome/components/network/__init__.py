@@ -356,6 +356,7 @@ def get_network_priority(iface: str) -> float | None:
 INTERFACE_WIFI_STA = "wifi_sta"
 INTERFACE_WIFI_AP = "wifi_ap"
 INTERFACE_ETHERNET = "ethernet"
+INTERFACE_HALOW = "halow"
 
 
 def configured_interfaces() -> frozenset[str]:
@@ -370,6 +371,8 @@ def configured_interfaces() -> frozenset[str]:
             interfaces.add(INTERFACE_WIFI_AP)
     if CONF_ETHERNET in CORE.config:
         interfaces.add(INTERFACE_ETHERNET)
+    if INTERFACE_HALOW in CORE.config:
+        interfaces.add(INTERFACE_HALOW)
     return frozenset(interfaces)
 
 

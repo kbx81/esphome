@@ -3,6 +3,7 @@ from esphome.components.const import CONF_BORDER_ROUTER
 from esphome.components.esp32 import add_idf_component, add_idf_sdkconfig_option
 from esphome.components.network import (
     INTERFACE_ETHERNET,
+    INTERFACE_HALOW,
     INTERFACE_WIFI_AP,
     INTERFACE_WIFI_STA,
     configured_interfaces,
@@ -259,8 +260,10 @@ async def to_code(config: ConfigType) -> None:
         # static arrays; keep only those the config brings up (without WiFi, mdns then
         # builds without the WiFi stack)
         interfaces = configured_interfaces()
+        # The HaLow driver creates its interface under the Wi-Fi station's name
         add_idf_sdkconfig_option(
-            "CONFIG_MDNS_PREDEF_NETIF_STA", INTERFACE_WIFI_STA in interfaces
+            "CONFIG_MDNS_PREDEF_NETIF_STA",
+            bool(interfaces & {INTERFACE_WIFI_STA, INTERFACE_HALOW}),
         )
         add_idf_sdkconfig_option(
             "CONFIG_MDNS_PREDEF_NETIF_AP", INTERFACE_WIFI_AP in interfaces

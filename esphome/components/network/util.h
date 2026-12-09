@@ -9,6 +9,9 @@
 #ifdef USE_ETHERNET
 #include "esphome/components/ethernet/ethernet_component.h"
 #endif
+#ifdef USE_HALOW
+#include "esphome/components/halow/halow_component.h"
+#endif
 #ifdef USE_MODEM
 #include "esphome/components/modem/modem_component.h"
 #endif
@@ -44,6 +47,11 @@ ESPHOME_ALWAYS_INLINE inline bool is_connected() {
 
 #ifdef USE_MODEM
   if (modem::global_modem_component != nullptr && modem::global_modem_component->is_connected())
+    return true;
+#endif
+
+#ifdef USE_HALOW
+  if (halow::global_halow_component != nullptr && halow::global_halow_component->is_connected())
     return true;
 #endif
 
